@@ -1,0 +1,93 @@
+[
+  {
+    "request_id": "REQ-IT-1001",
+    "department": "Engineering",
+    "title": "Engineering laptop refresh",
+    "category": "laptops",
+    "equipment_requirements": {
+      "cpu": "Intel Core i7 or equivalent",
+      "memory_gb": 32,
+      "storage_gb": 1000,
+      "storage_type": "NVMe SSD",
+      "display_inches": 15.6
+    },
+    "quantity": 40,
+    "budget_minor": 60000000,
+    "currency": "INR",
+    "needed_by": "2026-03-31",
+    "business_context": "Replace end-of-life developer laptops while preserving performance for builds and local test environments."
+  },
+  {
+    "request_id": "REQ-IT-1002",
+    "department": "Data and Analytics",
+    "title": "Analytics desktop workstation upgrade",
+    "category": "desktop_workstations",
+    "equipment_requirements": {
+      "cpu": "Intel Core i9 or equivalent",
+      "memory_gb": 64,
+      "gpu_memory_gb": 16,
+      "storage_gb": 2000,
+      "storage_type": "NVMe SSD"
+    },
+    "quantity": 12,
+    "budget_minor": 42000000,
+    "currency": "INR",
+    "needed_by": "2026-04-15",
+    "business_context": "Support larger data science workloads, model training, and interactive analytics workstations."
+  },
+  {
+    "request_id": "REQ-IT-1003",
+    "department": "Infrastructure",
+    "title": "Branch network refresh",
+    "category": "networking_equipment",
+    "equipment_requirements": {
+      "switch_ports": 48,
+      "port_speed_gbps": 10,
+      "poe_budget_w": 740,
+      "uplink_ports": 4,
+      "management": "managed"
+    },
+    "quantity": 6,
+    "budget_minor": 54000000,
+    "currency": "INR",
+    "needed_by": "2026-05-20",
+    "business_context": "Upgrade access switching across three growing branch offices to support Wi-Fi and IP telephony."
+  },
+  {
+    "request_id": "REQ-IT-1004",
+    "department": "Product Design",
+    "title": "Design monitor and peripheral set",
+    "category": "monitors_peripherals",
+    "equipment_requirements": {
+      "monitor_resolution": "3840x2160",
+      "monitor_size_inches": 27,
+      "color_accuracy_percent": 99,
+      "ports": ["HDMI", "DisplayPort", "USB-C"],
+      "keyboard_layout": "US"
+    },
+    "quantity": 25,
+    "budget_minor": 12500000,
+    "currency": "INR",
+    "needed_by": "2026-06-01",
+    "business_context": "Provide high-resolution calibrated displays and USB-C peripherals for the design studio team."
+  },
+  {
+    "request_id": "REQ-IT-1005",
+    "department": "Operations",
+    "title": "Large field operations rugged laptop order",
+    "category": "laptops",
+    "equipment_requirements": {
+      "cpu": "Intel Core i7 or equivalent",
+      "memory_gb": 32,
+      "storage_gb": 1000,
+      "storage_type": "NVMe SSD",
+      "ruggedized": true,
+      "display_inches": 14
+    },
+    "quantity": 80,
+    "budget_minor": 18000000,
+    "currency": "INR",
+    "needed_by": "2026-07-15",
+    "business_context": "Equip regional field teams with durable laptops. The requested volume intentionally exceeds the approved departmental budget and requires policy review."
+  }
+]
