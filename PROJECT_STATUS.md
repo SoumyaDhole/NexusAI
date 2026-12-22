@@ -27,3 +27,11 @@ Procurement workflow implementation awaits the detailed agent architecture. Supp
 - The project owner independently verified the health endpoint and Swagger UI in Chrome.
 
 The application factory supports explicit test settings, and process environment variables take precedence over the optional dotenv file. The health route checks service liveness without provider calls.
+
+## Task 03A domain contracts and workflow state
+
+The domain package validates requests, supplier quotes, evidence, comparison results, policy findings, purchase proposals, approval records, and execution outcomes. It uses UUID identifiers, timezone-aware timestamps, and decimal money. Monetary fields accept three-letter uppercase currency codes and up to eight fractional digits within 24 total digits. Proposal subtotal validation uses exact arithmetic and requires a single currency.
+
+The orchestration package defines a TypedDict state with validated domain payloads and independently initialized collections. Later-stage results are optional keys. Collections use replacement semantics, so future parallel graph writers will need explicit reducers or separate channels. Pydantic TypeAdapter supports JSON serialization and revalidation of the state. Runtime checkpoint storage and cross-record approval authorization belong to future orchestration work.
+
+The initial agent roles are supervision, research and knowledge intelligence, combined data engineering and business intelligence, and automation and integration. Agents and graph execution remain planned.
