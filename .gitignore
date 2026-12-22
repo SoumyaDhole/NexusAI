@@ -221,3 +221,36 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NexusAI foundation and local files
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+!.env.example
+
+# Local tooling, credentials, and temporary files
+/.github/modernize/
+/.vscode/
+/.idea/
+/.aws/
+/credentials.local.*
+/secrets.local.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.tmp
+*.temp
+*.swp
+*~

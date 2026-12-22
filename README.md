@@ -2,13 +2,13 @@
 
 ### Autonomous Multi-Agent Enterprise Intelligence & Workflow Orchestration Engine
 
-![Status](https://img.shields.io/badge/Status-Architecture%20Blueprint-orange) ![Python](https://img.shields.io/badge/Target-Python%203.11%2B-blue) ![Architecture](https://img.shields.io/badge/Architecture-Multi--Agent-663399)
+![Status](https://img.shields.io/badge/Status-Phase%201A-orange) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Architecture](https://img.shields.io/badge/Architecture-Multi--Agent-663399)
 
 NexusAI is a proposed modular agentic intelligence platform designed to transform unstructured enterprise information and high-level business objectives into evidence-grounded decisions, governed tool executions and auditable operational workflows.
 
 The architecture combines hierarchical multi-agent orchestration, adaptive retrieval-augmented generation, contextual memory, Model Context Protocol (MCP) interoperability, deterministic policy enforcement and evaluation-driven execution. Rather than treating an LLM as an unrestricted autonomous executor, NexusAI separates probabilistic reasoning from authorization and external side effects.
 
-> **Development status — v0.1 architecture blueprint:** This repository currently documents the intended system design. The features, interfaces, diagrams and technology choices below are proposed, not claims of implemented or benchmarked functionality. Implementation status will be updated as working modules and tests are committed.
+> **Development status:** Phase 1A provides a runnable FastAPI foundation. The remaining architecture in this README is planned. See PROJECT_STATUS.md for verification results.
 
 ## Table of contents
 
@@ -179,6 +179,7 @@ A proposed state contract:
 ```python
 from typing import TypedDict
 
+
 class WorkflowState(TypedDict):
     run_id: str
     objective: str
@@ -256,7 +257,7 @@ The evaluation dataset will contain synthetic procurement cases with expected de
 
 ## API and persistence design
 
-Proposed endpoints (not yet available):
+Implemented and proposed endpoints:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -265,7 +266,7 @@ Proposed endpoints (not yet available):
 | GET | `/v1/runs/{run_id}` | Retrieve status and results |
 | GET | `/v1/runs/{run_id}/events` | Retrieve execution events |
 | POST | `/v1/runs/{run_id}/approvals` | Record an authorized approval or rejection |
-| GET | `/health` | Service health check |
+| GET | `/health` | Implemented service liveness check |
 
 Proposed relational entities: `documents`, `runs`, `checkpoints`, `evidence`, `approvals`, `tool_executions`, `audit_events`. Qdrant stores retrieval vectors and document references; PostgreSQL is the authoritative store for workflow state and approvals. Tenant scoping and unique idempotency constraints will be included before external integrations.
 
@@ -317,7 +318,33 @@ NexusAI/
 
 ## Getting started
 
-This repository is currently at the architecture stage. There is no runnable application or deployment procedure yet. The initial implementation will target Python 3.11+ and local development with Docker Compose. Installation commands, environment variable documentation and a reproducible demonstration will be published alongside the first working release.
+### Run locally
+
+From the workspace root with uv installed:
+
+```powershell
+uv sync --locked
+uv run --locked uvicorn nexusai.main:create_app --factory
+```
+
+Open http://127.0.0.1:8000/docs for the API docs. From another PowerShell session, run `Invoke-RestMethod http://127.0.0.1:8000/health` to check liveness. The JSON response is `{"status":"ok"}`.
+
+Configuration works with defaults. Optionally copy `.env.example` to `.env`. Environment variables take precedence over values in the local file.
+
+| Variable | Default | Accepted values |
+| --- | --- | --- |
+| `NEXUSAI_APP_NAME` | `NexusAI` | Nonempty string |
+| `NEXUSAI_ENVIRONMENT` | `development` | `development`, `test`, `production` |
+
+### Development checks
+
+```powershell
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest
+```
+
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the implementation scope and roadmap.
 
 ## Design principles
 
