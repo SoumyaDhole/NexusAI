@@ -1,5 +1,43 @@
 # Project status
 
+## Temporarily paused on 24 December 2026
+
+The owner is prioritizing the Round 2 competition submission due on 27 December 2026. Resume NexusAI only when the owner returns to this project.
+
+Phase 1A and Tasks 03A, 03B and 03C are implemented and verified locally. On 24 December the offline lockfile check, Ruff lint, and Ruff format check passed (20 files), and all 27 tests passed in 1.44 seconds. The latest implementation is the fixture adapter. This checkpoint adds documentation only.
+
+| Branch or milestone | Commit at pause before this documentation commit |
+| --- | --- |
+| Live origin/main and shared foundation baseline | cef39b80a3410a6c8ead42175c20d45fdea3f081 |
+| Task 03A domain models and state | 5911e86c1e87410310f55601f79f372828c37611 |
+| Task 03B feat/procurement-fixtures | 3034f52a008e470e0e3f05802535ea179a5c6d44 |
+| Task 03C two-parent merge of 03A and 03B | a9a07d322c0a0fdb9d4a9b6469624a8f220c0944 |
+| Task 03C integrated main | 034a8e09524728525d8e4463edb8160f50131e8e |
+
+Both worktrees were clean before writing this note. Local main tracks origin/main. The Copilot worktree has no upstream. The integrated milestone is local and needs explicit publication approval. Preserve both worktrees and the merge history.
+
+### Resume after the pause
+
+Run these PowerShell commands in the main checkout to inspect changes since the pause and verify the existing environment.
+
+```powershell
+Set-Location D:\Projects\NexusAI
+git worktree list
+git status --short --branch
+git -C D:\Projects\NexusAI-Copilot --no-optional-locks status --short --branch
+git fetch origin
+git log --left-right --oneline origin/main...main
+git merge-base --is-ancestor 034a8e09524728525d8e4463edb8160f50131e8e main
+uv lock --check
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest -q
+```
+
+Confirm ancestry and checks succeeded. Inspect any new remote commits or local edits before integrating. Obtain explicit approval for the exact public tip before running `git push origin main`, then compare `git ls-remote origin refs/heads/main` with `git rev-parse HEAD`.
+
+Task 04 (LLM provider integration) is the next development milestone after the pause. Start with the owner's provider requirements, offline fakes and explicit cost controls. Resolve SCN-001 (one quotation versus the two-quotation minimum) and SCN-007 (INR 79,560 combined versus INR 500,000 threshold) before relying on evaluation labels. These issues do not block fixture loading. Provider calls, graph execution, policy enforcement, and purchase execution remain future work.
+
 ## Phase 1A implementation
 
 The service exposes `GET /health` and uses Pydantic Settings to read process variables and optional local dotenv settings. The health response reports application liveness. Tests cover startup, configuration precedence, and the HTTP response.
