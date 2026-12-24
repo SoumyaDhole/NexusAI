@@ -29,3 +29,7 @@ uv run --locked pytest
 ```
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the implementation scope and roadmap.
+
+## Synthetic procurement fixtures
+
+The repository includes five requests, six fictional suppliers, twelve quotations, eight demonstration policy rules, and eight evaluation scenarios. The fixture adapter loads requests, suppliers, and quotations into validated domain models. See [fixture documentation](data/synthetic/README.md) for exact money, ID, and date mappings and known scenario discrepancies. Policy enforcement, LLM integration, and LangGraph execution remain planned.

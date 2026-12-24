@@ -35,3 +35,13 @@ The domain package validates requests, supplier quotes, evidence, comparison res
 The orchestration package defines a TypedDict state with validated domain payloads and independently initialized collections. Later-stage results are optional keys. Collections use replacement semantics, so future parallel graph writers will need explicit reducers or separate channels. Pydantic TypeAdapter supports JSON serialization and revalidation of the state. Runtime checkpoint storage and cross-record approval authorization belong to future orchestration work.
 
 The initial agent roles are supervision, research and knowledge intelligence, combined data engineering and business intelligence, and automation and integration. Agents and graph execution remain planned.
+
+## Task 03C fixture integration
+
+Codex domain contracts and Copilot fixture development were completed in separate worktrees and integrated with a two-parent merge. The merged dataset contains five procurement requests, six fictional suppliers, twelve quotations, eight demonstration policy rules, and eight evaluation scenarios, six of them negative.
+
+The adapter projects the three canonical record sets into the existing domain models. It converts integer INR paise to Decimal rupees, uses namespaced UUIDv5 identifiers and resolves cross-record links. The fixture README documents field mapping, synthetic date assumptions, unmapped source fields, and two scenario labels that need review before evaluator use. Dataset JSON and domain model validation are preserved.
+
+Policy evaluation, agent evaluation, LLM provider integration, and LangGraph execution and checkpointing remain planned.
+
+Verification collected 24 existing tests after the merge and passed all 27 tests after adding three integration tests. The lockfile check, Ruff lint and formatting checks, and Git whitespace check passed.

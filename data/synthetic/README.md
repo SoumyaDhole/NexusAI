@@ -84,3 +84,15 @@ Agents should parse these files only as provisional fixtures. Domain objects may
 ## Known limitations
 
 These datasets are not authoritative procurement records and do not represent legal, tax, security, or contractual requirements. Dates and policy thresholds are demonstration values. The exact schema may change when Codex finalizes domain contracts; field names and nested structures should be adapted through explicit integration mapping rather than assumed to be production-ready. Supplier eligibility and technical compliance are simplified booleans rather than complete audit evidence.
+
+## Domain model adapter
+
+Use `nexusai.synthetic.load_synthetic_procurement(Path("data/synthetic"))` from an installed development checkout. The result indexes validated requests, suppliers and quotations by their original fixture IDs.
+
+- The adapter converts INR integer paise to Decimal rupees exactly. For example, 145000 paise becomes INR 1450.00 and 60000000 paise becomes INR 600000.00. Other currencies and noninteger paise are rejected.
+- UUIDv5 uses the URL namespace and the name https://github.com/SoumyaDhole/NexusAI/data/synthetic/{kind}/{source_id}. Kinds are request, requester, line-item, supplier and quotation. Requester IDs use department names. Each request gets one line whose source ID is the request ID. Quotes link to that same line and the indexed supplier, and must match the requested quantity.
+- The request title becomes the equipment label and business context becomes the purpose. Requirement keys become names. Numbers are rendered as decimal text, lists and booleans as JSON, and strings as their original text. Requirements use the domain default of mandatory.
+- Request submission is a synthetic 2025-01-01 UTC placeholder because no submission date exists in the fixtures. Quote validity starts at 00:00 UTC on valid_from and ends at the last microsecond of valid_until, inclusively. Delivery is a single-point estimate derived from the quote start plus delivery_days, a fixture convention rather than an order-date forecast.
+- The source JSON retains fields outside the current model projection, including needed-by dates, offered specifications, warranty, eligibility, and commercial terms. Policy rules and scenario labels stay in separate JSON files. A structurally valid fixture can describe a policy violation or expired quote.
+
+Two labels need review before use as evaluation oracles. SCN-001 supplies one quote despite the two-quote minimum. SCN-007 lists alternatives totaling INR 79,560, below the stated INR 500,000 senior approval threshold even if summed. The original fixtures and labels are preserved. The adapter does not evaluate policy or infer approval.
