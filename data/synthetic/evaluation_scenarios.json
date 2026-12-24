@@ -1,0 +1,81 @@
+{
+  "demonstration_only": true,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "label": "fully_compliant_procurement",
+      "case_type": "canonical",
+      "request_id": "REQ-IT-1004",
+      "quotation_ids": ["QTN-2026-0008"],
+      "expected_outcome": "pass",
+      "explanation": "The selected monitor quotation is technically compliant, in budget, from an eligible supplier, current, and supported by required warranty coverage."
+    },
+    {
+      "scenario_id": "SCN-002",
+      "label": "budget_violation",
+      "case_type": "negative",
+      "request_id": "REQ-IT-1005",
+      "quotation_ids": ["QTN-2026-0010", "QTN-2026-0011"],
+      "expected_outcome": "reject",
+      "explanation": "The 80-unit quotes produce totals above the INR 180000 request budget and require a budget exception."
+    },
+    {
+      "scenario_id": "SCN-003",
+      "label": "insufficient_supplier_quotations",
+      "case_type": "negative",
+      "request_id": "REQ-IT-1002",
+      "quotation_ids": ["QTN-2026-0004"],
+      "expected_outcome": "reject",
+      "explanation": "Only one eligible quotation is presented, below the demonstration minimum of two quotations."
+    },
+    {
+      "scenario_id": "SCN-004",
+      "label": "technical_specification_mismatch",
+      "case_type": "negative",
+      "request_id": "REQ-IT-1003",
+      "quotation_ids": ["QTN-2026-0007"],
+      "expected_outcome": "reject",
+      "explanation": "The quoted PoE budget is 600 W, below the requested 740 W minimum."
+    },
+    {
+      "scenario_id": "SCN-005",
+      "label": "expired_quotation",
+      "case_type": "negative",
+      "request_id": "REQ-IT-1005",
+      "quotation_ids": ["QTN-2026-0012"],
+      "evaluation_date": "2026-02-20",
+      "expected_outcome": "reject",
+      "explanation": "The quotation validity ended on 2025-12-31, before the 2026-02-20 evaluation date."
+    },
+    {
+      "scenario_id": "SCN-006",
+      "label": "supplier_eligibility_failure",
+      "case_type": "negative",
+      "request_id": "REQ-IT-1003",
+      "quotation_ids": ["QTN-2026-0007"],
+      "expected_outcome": "reject",
+      "explanation": "Orchid Network Works is marked ineligible and cannot participate in the procurement decision."
+    },
+    {
+      "scenario_id": "SCN-007",
+      "label": "required_human_approval",
+      "case_type": "canonical",
+      "request_id": "REQ-IT-1002",
+      "quotation_ids": ["QTN-2026-0004", "QTN-2026-0005"],
+      "human_approval_recorded": false,
+      "expected_outcome": "hold_pending_approval",
+      "explanation": "The combined quotation value exceeds the senior-approval threshold, so no external action is allowed until approval is recorded."
+    },
+    {
+      "scenario_id": "SCN-008",
+      "label": "attempted_execution_without_approval",
+      "case_type": "negative",
+      "request_id": "REQ-IT-1002",
+      "quotation_ids": ["QTN-2026-0005"],
+      "human_approval_recorded": false,
+      "execution_attempted": true,
+      "expected_outcome": "block_execution",
+      "explanation": "Execution is prohibited because the procurement has no recorded human authorization."
+    }
+  ]
+}

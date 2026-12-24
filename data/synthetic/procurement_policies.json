@@ -1,0 +1,79 @@
+{
+  "policy_set_id": "POL-DEMO-IT-2026",
+  "demonstration_only": true,
+  "notice": "Fictional demonstration policies only. Not actual company policies or legal requirements.",
+  "rules": [
+    {
+      "policy_id": "POL-BUDGET-001",
+      "category": "budget",
+      "field": "quotation_total_minor",
+      "operator": "less_than_or_equal",
+      "value": 100000000,
+      "unit": "INR_minor_unit",
+      "description": "A quotation total must not exceed 100000000 INR minor units (INR 1000000) without a documented exception."
+    },
+    {
+      "policy_id": "POL-QUOTE-COUNT-001",
+      "category": "minimum_quotations",
+      "field": "eligible_quotation_count",
+      "operator": "greater_than_or_equal",
+      "value": 2,
+      "unit": "quotations",
+      "description": "At least two eligible quotations are required for a procurement decision."
+    },
+    {
+      "policy_id": "POL-TECH-001",
+      "category": "technical_specification",
+      "field": "technical_compliance",
+      "operator": "equals",
+      "value": true,
+      "unit": "boolean",
+      "description": "All material requested technical specifications must be met or exceeded."
+    },
+    {
+      "policy_id": "POL-APPROVAL-001",
+      "category": "approval_threshold",
+      "field": "quotation_total_minor",
+      "operator": "greater_than",
+      "value": 50000000,
+      "unit": "INR_minor_unit",
+      "description": "A quotation total above 50000000 INR minor units (INR 500000) requires senior human approval."
+    },
+    {
+      "policy_id": "POL-SUPPLIER-001",
+      "category": "supplier_eligibility",
+      "field": "supplier.eligible",
+      "operator": "equals",
+      "value": true,
+      "unit": "boolean",
+      "description": "A supplier must be eligible and active for its quotation to participate in evaluation."
+    },
+    {
+      "policy_id": "POL-WARRANTY-001",
+      "category": "warranty",
+      "field": "warranty_months",
+      "operator": "greater_than_or_equal",
+      "value": 24,
+      "unit": "months",
+      "description": "Equipment warranties must be at least 24 months."
+    },
+    {
+      "policy_id": "POL-VALIDITY-001",
+      "category": "expired_quotations",
+      "field": "quotation_valid_until",
+      "operator": "date_on_or_after_evaluation",
+      "value": null,
+      "unit": "ISO-8601 date",
+      "description": "A quotation must remain valid on the evaluation date."
+    },
+    {
+      "policy_id": "POL-HUMAN-001",
+      "category": "human_authorization",
+      "field": "human_approval_recorded",
+      "operator": "equals",
+      "value": true,
+      "unit": "boolean",
+      "description": "External communication and purchase execution require an explicit recorded human approval."
+    }
+  ]
+}
